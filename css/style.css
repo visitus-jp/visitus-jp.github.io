@@ -642,3 +642,41 @@ a.pillar:hover .pillar-more i{transform:translateX(4px)}
 .manual-page .frame{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 10px 32px rgba(30,45,60,.12)}
 .manual-page img{display:block;width:100%;height:auto}
 .manual-page figcaption{font-size:12.5px;color:var(--sub);margin-top:10px;text-align:center}
+/* 素材の拡大表示 */
+.mat .th.zoom{position:relative;border:0;padding:0;cursor:zoom-in;font:inherit}
+.mat .th.zoom em{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.45);color:#fff;font-style:normal;font-size:10px;letter-spacing:.06em;text-align:center;padding:2px 0}
+.mat .th.zoom:hover img{transform:scale(1.06)}
+.mat .th.zoom img{transition:transform .3s}
+.lb{position:fixed;inset:0;z-index:999;background:rgba(20,20,20,.86);display:flex;align-items:center;justify-content:center;padding:24px}
+.lb[hidden]{display:none}
+.lb-in{position:relative;max-width:1100px;width:100%;text-align:center}
+.lb figure{margin:0}
+.lb img{max-width:100%;max-height:72vh;border-radius:6px;display:block;margin:0 auto;background:#eee}
+.lb figcaption{color:#fff;font-size:14px;margin-top:12px;letter-spacing:.06em}
+.lb-x{position:absolute;top:-14px;right:-6px;background:none;border:0;color:#fff;font-size:34px;cursor:pointer;line-height:1}
+.lb-p,.lb-n{position:absolute;top:36vh;transform:translateY(-50%);background:rgba(255,255,255,.15);border:0;color:#fff;width:44px;height:44px;border-radius:50%;font-size:26px;cursor:pointer}
+.lb-p{left:-8px}.lb-n{right:-8px}
+.lb-p:hover,.lb-n:hover{background:rgba(255,255,255,.3)}
+.lb-dots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.lb-dots button{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;padding:5px 14px;font-size:12.5px;cursor:pointer}
+.lb-dots button.on{background:#fff;color:#222}
+.lb-note{color:rgba(255,255,255,.65);font-size:11.5px;margin-top:12px}
+@media (max-width:760px){.lb-p,.lb-n{top:auto;bottom:-56px;transform:none}.lb-p{left:30%}.lb-n{right:30%}}
+/* 素材アイコン：押せると分かる動き */
+.mat .th.zoom{transition:transform .25s,box-shadow .25s;overflow:hidden}
+.mat .th.zoom:hover img{transform:none}
+.mat .th.zoom:hover,.mat .th.zoom:focus-visible{transform:translateY(-2px) scale(1.08);box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.mat .th.zoom:active{transform:scale(1.02);box-shadow:0 2px 6px rgba(0,0,0,.15)}
+/* 素材アイコン：文字は画像の下に */
+.mat .th.zoom{height:auto;flex-direction:column;justify-content:flex-start;overflow:visible;background:transparent;border-radius:8px}
+.mat .th.zoom img{width:64px;height:64px;border-radius:8px}
+.mat .th.zoom em{position:static;background:none;color:var(--sub);font-size:10.5px;padding:4px 0 0;line-height:1.2;white-space:nowrap}
+.mat .th.zoom:hover,.mat .th.zoom:focus-visible{box-shadow:none}
+.mat .th.zoom:hover img,.mat .th.zoom:focus-visible img{box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.mat .th.zoom:active img{box-shadow:0 2px 6px rgba(0,0,0,.15)}
+/* 見せる／見せない国産材：上のカードと下の素材欄の高さを左右でそろえる */
+.two-use.cols{grid-template-rows:auto auto;grid-auto-flow:column;row-gap:16px}
+.two-use.cols .col{display:contents}
+.two-use.cols .use{display:flex;flex-direction:column}
+.two-use.cols .use .fit{margin-top:auto}
+@media (max-width:760px){.two-use.cols{grid-template-rows:none;grid-auto-flow:row}}
